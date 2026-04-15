@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 -- Couleurs (liées aux périodes)
 INSERT INTO couleur (id, nom, code_couleur) VALUES
 (1,  'Préhistoire',                    '#8D6E63'),
