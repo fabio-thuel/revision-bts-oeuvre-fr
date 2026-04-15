@@ -10,11 +10,14 @@
 </head>
 <body>
 
-<nav class="navbar navbar-dark bg-dark px-4 py-3">
-    <a class="navbar-brand fw-bold" href="index.php">
+<nav class="navbar navbar-dark bg-dark px-4 py-3 d-flex align-items-center gap-4">
+    <a class="navbar-brand fw-bold mb-0" href="index.php">
         <i class="bi bi-journal-richtext me-2"></i>Culture Générale — BTS SIO
     </a>
-    <span class="text-secondary small">L'Animal dans les arts et la littérature</span>
+    <a href="quiz.php" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-dice-5 me-1"></i>Quiz
+    </a>
+    <span class="text-secondary small ms-auto">L'Animal dans les arts et la littérature</span>
 </nav>
 
 <div class="app-layout">
