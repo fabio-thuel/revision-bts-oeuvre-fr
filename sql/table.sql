@@ -25,6 +25,7 @@ CREATE TABLE fiche(
    id INT,
    nom VARCHAR(254) ,
    description VARCHAR(254) ,
+   auteur VARCHAR(254) ,
    dates DATE,
    id_1 VARCHAR(50)  NOT NULL,
    id_2 INT NOT NULL,

@@ -11,7 +11,7 @@ foreach ($groupes as $g) {
 }
 
 // Toutes les questions (285)
-$questions = $pdo->query("SELECT id, id_fiche, enonce, bonne_reponse, mauvaise_1, mauvaise_2, mauvaise_3 FROM question")->fetchAll();
+$questions = $pdo->query("SELECT q.id, q.id_fiche, q.enonce, q.bonne_reponse, q.mauvaise_1, q.mauvaise_2, q.mauvaise_3, f.nom AS fiche_nom FROM question q JOIN fiche f ON f.id = q.id_fiche")->fetchAll();
 
 require_once 'includes/header.php';
 ?>
@@ -172,6 +172,7 @@ require_once 'includes/header.php';
 <div id="q-overlay" class="q-overlay d-none">
     <div class="q-card">
         <span id="q-student-tag" class="q-student-tag"></span>
+        <div id="q-fiche" class="text-muted small mb-2" style="font-style:italic"></div>
         <div id="q-enonce" class="q-enonce"></div>
         <div id="q-choices"></div>
         <div id="q-result" class="q-result d-none"></div>
@@ -405,16 +406,17 @@ function showQuestion() {
     const q = pool[Math.floor(Math.random() * pool.length)];
     askedIds.push(q.id);
 
-    // Mélange les réponses
+    // Mélange les réponses (filtre les choix vides pour les questions Vrai/Faux)
     const choices = shuffle([
         { text: q.bonne_reponse, correct: true },
         { text: q.mauvaise_1,    correct: false },
         { text: q.mauvaise_2,    correct: false },
         { text: q.mauvaise_3,    correct: false },
-    ]);
+    ].filter(c => c.text !== ''));
 
     document.getElementById('q-student-tag').textContent  = currentStudent.prenom;
     document.getElementById('q-student-tag').style.background = currentColor;
+    document.getElementById('q-fiche').textContent         = '📖 ' + q.fiche_nom;
     document.getElementById('q-enonce').textContent        = q.enonce;
     document.getElementById('q-result').classList.add('d-none');
     document.getElementById('q-next-btn').classList.add('d-none');
